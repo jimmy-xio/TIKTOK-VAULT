@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MR JASIM — TikTok Vault</title>
+<meta name="description" content="Download TikTok videos without watermark and extract MP3 audio.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--bg:#050811;--cyan:#22d3ee;--green:#34d399;--text:#e2e8f0;--mute:#94a3b8;--line:rgba(125,211,252,.18)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;width:75vmax;height:42vmax;border-radius:50%;filter:blur(90px);opacity:.3;animation:flow 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:#0891b2;top:-18%;left:-22%}
+.bg i:nth-child(2){background:#3730a3;top:15%;right:-30%;animation-delay:-6s}
+.bg i:nth-child(3){background:#7c3aed;bottom:-20%;left:10%;animation-delay:-12s}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;opacity:.25;mask-image:radial-gradient(ellipse at top,#000,transparent 80%)}
+@keyframes flow{to{transform:translate(12vw,9vh) rotate(25deg) scale(1.2)}}
+.wrap{width:min(100% - 28px,1100px);margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 0}
+.brand,.contact{display:flex;align-items:center;gap:8px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.brand{font:800 clamp(.85rem,3.5vw,1.15rem) Orbitron,sans-serif;color:#fff;padding:8px 14px;border:1px solid var(--line);box-shadow:0 0 18px rgba(34,211,238,.3)}
+.brand i{color:var(--cyan)}
+.contact{padding:9px 15px;background:#10b981;color:#022c22;font-weight:700;font-size:.85rem;box-shadow:0 0 22px rgba(16,185,129,.55)}
+header{text-align:center;padding:clamp(20px,5vw,48px) 0 26px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:5px 14px;border:1px solid var(--cyan);border-radius:99px;color:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 18px var(--cyan)}}
+h1{font:900 clamp(2.3rem,10vw,5rem)/1.15 Orbitron,sans-serif;background:linear-gradient(180deg,#fff 10%,#67e8f9 50%,#0e7490 70%,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(34,211,238,.45));margin-top:10px}
+h2{font:600 clamp(.95rem,4vw,1.6rem) Orbitron,sans-serif;letter-spacing:.4em;padding-left:.4em;background:linear-gradient(90deg,#64748b 30%,#fff 50%,#64748b 70%) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200%}}
+header p{color:var(--mute);max-width:540px;margin:10px auto 0;font-size:clamp(.9rem,2.5vw,1.05rem)}
+.card{max-width:660px;margin:0 auto 20px;padding:clamp(16px,4vw,30px);background:rgba(15,23,42,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;box-shadow:0 0 40px rgba(34,211,238,.12)}
+.field{display:flex;align-items:center;gap:4px;background:#020617;border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 14px;margin-bottom:14px}
+.field:focus-within{border-color:var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.35)}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;padding:11px 0;text-overflow:ellipsis}
+.ico{width:40px;height:40px;flex:none;border:0;border-radius:10px;background:rgba(148,163,184,.14);color:var(--text);cursor:pointer}
+[hidden]{display:none!important}
+.btn{position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:14px;border:0;border-radius:14px;color:#fff;font:700 .95rem 'Plus Jakarta Sans',sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(34,211,238,.3)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.go{font-family:Orbitron,sans-serif;background:linear-gradient(90deg,#0891b2,#4f46e5,#7c3aed,#0891b2) 0/300%;animation:shine 7s linear infinite}
+.go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.go:hover::after{left:130%;transition:left .7s}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.center{text-align:center}
+.radar{width:130px;height:130px;margin:0 auto 12px;border-radius:50%;position:relative;overflow:hidden;border:2px solid var(--cyan);background:repeating-radial-gradient(circle,transparent 0 20px,rgba(34,211,238,.3) 21px 22px)}
+.radar::before{content:"";position:absolute;inset:0;background:conic-gradient(transparent 260deg,rgba(34,211,238,.85));animation:spin 1.4s linear infinite}
+.radar::after{content:"";position:absolute;left:0;right:0;height:2px;background:#a7f3d0;box-shadow:0 0 12px var(--green);animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes scan{from{top:8%}to{top:92%}}
+.reveal{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.err{border-color:#f43f5e;color:#fecdd3;display:flex;gap:12px}
+.err i{margin-top:5px;color:#fb7185}
+.thumb{position:relative;height:clamp(220px,60vw,340px);border-radius:16px;overflow:hidden;background:#020617;display:grid;place-items:center;font-size:2.5rem;color:#334155}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.time{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(2,6,23,.85);color:#fff;font-size:.78rem;padding:3px 10px;border-radius:99px}
+h3{margin-top:14px;font-size:1rem;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.by{color:var(--cyan);font-size:.88rem;margin-bottom:14px;overflow-wrap:anywhere}
+.stack{display:grid;gap:10px}
+.watch{background:rgba(2,6,23,.7);border:1px solid var(--line)}.watch i{color:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+.hd{background:linear-gradient(90deg,#0891b2,#2563eb)}.sd{background:linear-gradient(90deg,#4f46e5,#7c3aed)}.au{background:linear-gradient(90deg,#047857,#059669)}
+.prog{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#020617}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;margin-bottom:8px}
+#pct{font:600 .9rem Orbitron,sans-serif}
+.track{height:10px;border-radius:99px;background:#1e293b;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#8b5cf6);box-shadow:0 0 12px var(--cyan);transition:width .2s}
+.ok #msg{color:var(--green);font-weight:700}.ok #bar{background:var(--green);box-shadow:0 0 12px var(--green)}
+#fallback{display:block;margin-top:10px;color:var(--cyan);font-size:.88rem}
+footer{text-align:center;padding:30px 0;color:var(--mute);font-size:.75rem;letter-spacing:.05em}
+footer a{color:var(--green);margin-left:8px;font-size:1.1rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#"><i class="fa-solid fa-shield-halved"></i>MR JASIM</a>
+  <a class="contact" href="https://wa.me/923193699086" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Contact Dev</a>
+</nav>
+<header>
+  <span class="tag">⚡ ULTRA HD &amp; MP3 ENGINE</span>
+  <h1>MR JASIM</h1>
+  <h2>TIKTOK VAULT</h2>
+  <p>Download TikTok Videos Without Watermark in Full HD, Standard MP4, or Extract High-Quality MP3 Audio Instantly.</p>
+</header>
+<main>
+<form class="card" id="form" novalidate>
+  <div class="field">
+    <input id="url" type="url" autocomplete="off" aria-label="TikTok link" placeholder="Paste any TikTok video link here (e.g. https://tiktok.com...)">
+    <button type="button" class="ico" id="clear" aria-label="Clear" hidden><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="ico" id="paste" aria-label="Paste"><i class="fa-solid fa-paste"></i></button>
+  </div>
+  <button class="btn go" id="go">FETCH VIDEO ⚡</button>
+</form>
+<div class="card center reveal" id="loader" hidden><div class="radar"></div><p id="status" role="status"></p></div>
+<div class="card err reveal" id="error" role="alert" hidden><i class="fa-solid fa-triangle-exclamation"></i><p id="errText"></p></div>
+<section class="card reveal" id="result" hidden>
+  <div class="thumb"><i class="fa-solid fa-film"></i><img id="img" alt="Video cover" referrerpolicy="no-referrer"><span class="time" id="time"></span></div>
+  <h3 id="title"></h3><p class="by" id="by"></p>
+  <div class="stack">
+    <a class="btn watch" id="watch" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-play"></i>Watch Video</a>
+    <button class="btn hd" data-k="hd"><i class="fa-solid fa-download"></i>Download HD (No Watermark)</button>
+    <button class="btn sd" data-k="sd"><i class="fa-solid fa-film"></i>Download Standard (No Watermark)</button>
+    <button class="btn au" data-k="audio"><i class="fa-solid fa-music"></i>Download Audio (MP3)</button>
+  </div>
+  <div class="prog reveal" id="prog" hidden>
+    <div class="row"><span id="msg" role="status"></span><span id="pct"></span></div>
+    <div class="track" id="track" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div>
+    <a id="fallback" target="_blank" rel="noopener noreferrer" hidden>Open the file, then long-press or use ⋮ to save it</a>
+  </div>
+</section>
+</main>
+<footer>ENGINEERED &amp; BRANDED BY MR JASIM • TIKTOK VAULT © 2026<a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const input = $('url');
+const buttons = [...document.querySelectorAll('[data-k]')];
+let media = null, job = 0, downloader = null;
+
+function parse(text) {
+  let raw = (text.match(/https?:\/\/\S+/i) || [text.trim()])[0];
+  if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+  try {
+    const u = new URL(raw);
+    return /(^|\.)tiktok\.com$/i.test(u.hostname) && u.pathname.length > 1 ? u.href : null;
+  } catch { return null; }
+}
+const absolute = p => p ? new URL(p, 'https://www.tikwm.com').href : '';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function api(url, retry = true) {
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch('https://www.tikwm.com/api/', {
+      method: 'POST', body: new URLSearchParams({url, hd: 1}), signal: ctrl.signal
+    });
+    if (!res.ok) throw new Error('busy');
+    const json = await res.json();
+    if (json.code === 0 && json.data) return json.data;
+    if (/limit/i.test(json.msg || '')) {
+      if (retry) { await wait(1300); return api(url, false); }
+      throw new Error('busy');
+    }
+    throw new Error('unavailable');
+  } finally { clearTimeout(timer); }
+}
+
+function fail(text) { $('errText').textContent = text; $('error').hidden = false; }
+
+function reset() {
+  job++; media = null;
+  downloader?.abort(); downloader = null;
+  ['loader', 'error', 'result', 'prog'].forEach(id => $(id).hidden = true);
+  $('go').disabled = false;
+  buttons.forEach(b => b.disabled = false);
+}
+
+async function run() {
+  reset();
+  if (!input.value.trim()) return fail('Please paste a TikTok video link first.');
+  const url = parse(input.value);
+  if (!url) return fail('That is not a valid TikTok link. Copy the link from TikTok using Share → Copy link.');
+  const id = job;
+  $('status').textContent = 'Connecting to TikTok Vault Engine...';
+  const step = setTimeout(() => $('status').textContent = 'Extracting HD No-Watermark Stream...', 900);
+  $('loader').hidden = false; $('go').disabled = true;
+  try {
+    const d = await api(url);
+    if (id !== job) return;
+    show(d);
+  } catch (e) {
+    if (id === job) fail(e.message === 'unavailable'
+      ? 'This video is private, removed or unavailable. Make sure it is public and try again.'
+      : 'The download service is busy or unreachable. Please try again in a few seconds.');
+  } finally {
+    clearTimeout(step);
+    if (id === job) { $('loader').hidden = true; $('go').disabled = false; }
+  }
+}
+
+function show(d) {
+  const author = d.author?.unique_id || 'creator';
+  media = {
+    name: `MR-JASIM-TikTok-Vault-${String(d.id || Date.now()).replace(/\W/g, '')}`,
+    hd: {url: absolute(d.hdplay || d.play), size: d.hdplay ? d.hd_size : d.size, file: '-HD.mp4'},
+    sd: {url: absolute(d.play), size: d.size, file: '-SD.mp4'},
+    audio: {url: absolute(d.music || d.music_info?.play), size: 0, file: '-Audio.mp3'}
+  };
+  if (!media.hd.url && !media.audio.url) return fail('No downloadable media was found for this link.');
+  $('title').textContent = d.title || 'TikTok video';
+  $('by').textContent = '@' + author;
+  const s = Number(d.duration) || 0;
+  $('time').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  $('time').hidden = !s;
+  const img = $('img');
+  img.hidden = false; img.onerror = () => img.hidden = true;
+  img.src = absolute(d.cover || d.origin_cover);
+  buttons.forEach(b => b.hidden = !media[b.dataset.k].url);
+  $('watch').hidden = !media.hd.url;
+  if (media.hd.url) $('watch').href = media.hd.url;
+  $('result').hidden = false;
+  $('result').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function progress(value, text) {
+  if (text) $('msg').textContent = text;
+  const n = value === null ? null : Math.round(value);
+  $('pct').textContent = n === null ? '' : n + '%';
+  if (n !== null) { $('bar').style.width = n + '%'; $('track').setAttribute('aria-valuenow', n); }
+}
+
+async function download(kind) {
+  const item = media[kind], filename = media.name + item.file;
+  const ctrl = downloader = new AbortController();
+  let idle;
+  const alive = () => { clearTimeout(idle); idle = setTimeout(() => ctrl.abort(), 25000); };
+  buttons.forEach(b => b.disabled = true);
+  $('prog').hidden = false; $('prog').classList.remove('ok'); $('fallback').hidden = true;
+  progress(0, 'Starting download...');
+  $('prog').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  try {
+    alive();
+    const res = await fetch(item.url, {signal: ctrl.signal, referrerPolicy: 'no-referrer'});
+    if (!res.ok || /text|json/.test(res.headers.get('content-type') || '')) throw new Error('bad response');
+    const total = Number(res.headers.get('content-length')) || Number(item.size) || 0;
+    const chunks = [];
+    let received = 0;
+    if (res.body) {
+      const reader = res.body.getReader();
+      for (;;) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        alive();
+        chunks.push(value); received += value.length;
+        // Without a known size, show megabytes instead of a made-up percentage
+        if (total) progress(Math.min(99, received / total * 100), 'Downloading in background...');
+        else progress(null, `Downloading in background... ${(received / 1048576).toFixed(1)} MB`);
+      }
+    } else chunks.push(await res.blob());
+    const blob = new Blob(chunks, {type: kind === 'audio' ? 'audio/mpeg' : 'video/mp4'});
+    if (!blob.size) throw new Error('empty file');
+    if (ctrl !== downloader) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    progress(100, 'Download Successful! ✓');
+    $('prog').classList.add('ok');
+  } catch {
+    if (ctrl !== downloader) return; // cancelled by a new link
+    progress(0, 'Direct download was blocked.');
+    $('pct').textContent = '';
+    $('fallback').href = item.url; $('fallback').hidden = false;
+  } finally {
+    clearTimeout(idle);
+    if (ctrl === downloader) buttons.forEach(b => b.disabled = false);
+  }
+}
+
+buttons.forEach(b => b.onclick = () => media && download(b.dataset.k));
+const syncClear = () => $('clear').hidden = !input.value;
+$('form').onsubmit = e => { e.preventDefault(); run(); };
+input.oninput = () => { reset(); syncClear(); };
+$('clear').onclick = () => { input.value = ''; reset(); syncClear(); input.focus(); };
+$('paste').onclick = async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text) return fail('Your clipboard is empty.');
+    input.value = text.trim(); reset(); syncClear();
+  } catch {
+    input.focus();
+    fail('Clipboard access was blocked. Long-press the box or press Ctrl+V to paste.');
+  }
+};
+</script>
+</body>
+</html>
