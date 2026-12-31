@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050811">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="TikTok Vault">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27512%27%20height%3D%27512%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20fill%3D%27%23050811%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%27484%27%20height%3D%27484%27%20rx%3D%27108%27%20fill%3D%27%23050811%27%20stroke%3D%27%23164e63%27%20stroke-width%3D%278%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2322d3ee%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M256%2070l130%2048v90c0%2080-54%20130-130%20158-76-28-130-78-130-158v-90z%27%20stroke-width%3D%2738%27%20opacity%3D%27.22%27/%3E%3Cpath%20d%3D%27M256%2070l130%2048v90c0%2080-54%20130-130%20158-76-28-130-78-130-158v-90z%27%20stroke-width%3D%2716%27/%3E%3C/g%3E%3Cpath%20d%3D%27M218%20156l100%2060-100%2060z%27%20fill%3D%27%2367e8f9%27/%3E%3Ctext%20x%3D%27256%27%20y%3D%27448%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2776%27%20font-weight%3D%27900%27%20fill%3D%27%2322d3ee%27%3ETV%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="touchIcon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27512%27%20height%3D%27512%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20fill%3D%27%23050811%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%27484%27%20height%3D%27484%27%20rx%3D%27108%27%20fill%3D%27%23050811%27%20stroke%3D%27%23164e63%27%20stroke-width%3D%278%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2322d3ee%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M256%2070l130%2048v90c0%2080-54%20130-130%20158-76-28-130-78-130-158v-90z%27%20stroke-width%3D%2738%27%20opacity%3D%27.22%27/%3E%3Cpath%20d%3D%27M256%2070l130%2048v90c0%2080-54%20130-130%20158-76-28-130-78-130-158v-90z%27%20stroke-width%3D%2716%27/%3E%3C/g%3E%3Cpath%20d%3D%27M218%20156l100%2060-100%2060z%27%20fill%3D%27%2367e8f9%27/%3E%3Ctext%20x%3D%27256%27%20y%3D%27448%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2776%27%20font-weight%3D%27900%27%20fill%3D%27%2322d3ee%27%3ETV%3C/text%3E%3C/svg%3E">
 <title>MR JASIM — TikTok Vault</title>
 <meta name="description" content="Download TikTok videos without watermark and extract MP3 audio.">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -71,6 +78,11 @@ h3{margin-top:14px;font-size:1rem;overflow-wrap:anywhere;display:-webkit-box;-we
 #fallback{display:block;margin-top:10px;color:var(--cyan);font-size:.88rem}
 footer{text-align:center;padding:30px 0;color:var(--mute);font-size:.75rem;letter-spacing:.05em}
 footer a{color:var(--green);margin-left:8px;font-size:1.1rem}
+.actions{display:flex;gap:8px}
+.install{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;background:#062a33;border:1px solid var(--cyan);color:var(--cyan);font:700 .82rem 'Plus Jakarta Sans',sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 0 18px rgba(34,211,238,.55)}
+@media(max-width:470px){.actions .install:not([hidden])~.contact span{display:none}}
+.tip{position:fixed;z-index:10;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--cyan);border-radius:14px;background:#0f172a;font-size:.83rem}
+.tip span{flex:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -79,7 +91,10 @@ footer a{color:var(--green);margin-left:8px;font-size:1.1rem}
 <div class="wrap">
 <nav>
   <a class="brand" href="#"><i class="fa-solid fa-shield-halved"></i>MR JASIM</a>
-  <a class="contact" href="https://wa.me/923193699086" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Contact Dev</a>
+  <div class="actions">
+    <button type="button" class="install" id="install" hidden><i class="fa-solid fa-mobile-screen-button"></i>Install App</button>
+    <a class="contact" href="https://wa.me/923193699086" target="_blank" rel="noopener" aria-label="Contact Dev"><i class="fa-brands fa-whatsapp"></i><span>Contact Dev</span></a>
+  </div>
 </nav>
 <header>
   <span class="tag">⚡ ULTRA HD &amp; MP3 ENGINE</span>
@@ -114,8 +129,10 @@ footer a{color:var(--green);margin-left:8px;font-size:1.1rem}
   </div>
 </section>
 </main>
-<footer>ENGINEERED &amp; BRANDED BY MR JASIM • TIKTOK VAULT © 2026<a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></footer>
+<footer>ENGINEERED &amp; BRANDED BY MR JASIM • TIKTOK VAULT © 2026<a href="https://wa.me/923193699086" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></footer>
 </div>
+
+<div class="tip" id="iosTip" hidden><span>Tap <i class="fa-solid fa-arrow-up-from-bracket"></i> Share → <b>Add to Home Screen</b> to install.</span><button type="button" class="ico" id="tipClose" aria-label="Dismiss">✕</button></div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -278,6 +295,76 @@ $('paste').onclick = async () => {
     fail('Clipboard access was blocked. Long-press the box or press Ctrl+V to paste.');
   }
 };
+
+/* ===== PWA ===== */
+(() => {
+  const svgIcon = document.querySelector('link[rel="icon"]').href;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+  const web = location.protocol === 'https:' || location.protocol === 'http:';
+
+  function addManifest(icons) {
+    if (!web) return; // file:, blob:, data: and preview frames have no usable base URL
+    const home = new URL('./', location.href).href; // a Blob manifest needs absolute URLs
+    const manifest = {
+      id: home, name: 'MR JASIM — TikTok Vault', short_name: 'TikTok Vault',
+      start_url: home, scope: home, display: 'standalone',
+      background_color: '#050811', theme_color: '#050811', icons
+    };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'}));
+    document.head.appendChild(link);
+  }
+
+  // PNG copies of the icon: iOS and some install checks do not accept SVG
+  const art = new Image();
+  art.onload = () => {
+    try {
+      const png = size => {
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        c.getContext('2d').drawImage(art, 0, 0, size, size);
+        return c.toDataURL('image/png');
+      };
+      addManifest([192, 512].map(n => ({src: png(n), sizes: `${n}x${n}`, type: 'image/png', purpose: 'any'})));
+      $('touchIcon').href = png(180);
+    } catch { addManifest([{src: svgIcon, sizes: 'any', type: 'image/svg+xml'}]); }
+  };
+  art.onerror = () => addManifest([{src: svgIcon, sizes: 'any', type: 'image/svg+xml'}]);
+  art.src = svgIcon;
+
+  // Service workers need https (or localhost)
+  if (web && window.isSecureContext && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js')
+      .catch(err => console.warn('Service worker not registered:', err.message));
+  }
+
+  let prompt = null;
+  addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    prompt = e;
+    $('install').hidden = standalone;
+  });
+  $('install').onclick = async () => {
+    if (!prompt) return;
+    const p = prompt;
+    prompt = null;
+    $('install').hidden = true;
+    await p.prompt();
+  };
+  addEventListener('appinstalled', () => { prompt = null; $('install').hidden = true; });
+
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const safari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios|instagram|fban|fbav|tiktok/i.test(navigator.userAgent);
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('iosTip') === 'off'; } catch {}
+  $('iosTip').hidden = !(ios && safari && !standalone && !dismissed);
+  $('tipClose').onclick = () => {
+    $('iosTip').hidden = true;
+    try { localStorage.setItem('iosTip', 'off'); } catch {}
+  };
+})();
 </script>
 </body>
 </html>
